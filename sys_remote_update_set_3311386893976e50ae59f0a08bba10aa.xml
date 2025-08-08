@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?><unload unload_date="2025-08-08 03:05:38">
+<sys_remote_update_set action="INSERT_OR_UPDATE">
+<application display_value="Global">global</application>
+<application_name>Global</application_name>
+<application_scope>global</application_scope>
+<application_version/>
+<collisions/>
+<commit_date/>
+<deleted/>
+<description/>
+<inserted/>
+<name>Mid Server Log Analyzer</name>
+<origin_sys_id/>
+<parent display_value=""/>
+<release_date/>
+<remote_base_update_set display_value=""/>
+<remote_parent_id/>
+<remote_sys_id>ba50b02893976e50ae59f0a08bba1033</remote_sys_id>
+<state>loaded</state>
+<summary/>
+<sys_class_name>sys_remote_update_set</sys_class_name>
+<sys_created_by>vinay.vongour@snc</sys_created_by>
+<sys_created_on>2025-08-08 03:05:37</sys_created_on>
+<sys_id>3311386893976e50ae59f0a08bba10aa</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>vinay.vongour@snc</sys_updated_by>
+<sys_updated_on>2025-08-08 03:05:37</sys_updated_on>
+<update_set display_value=""/>
+<update_source display_value=""/>
+<updated/>
+</sys_remote_update_set>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>ecc_agent_script_file_d327715093932e50ae59f0a08bba109d</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="ecc_agent_script_file"><ecc_agent_script_file action="INSERT_OR_UPDATE"><active>true</active><checksum/><description/><directory>false</directory><name>MIDServerLogRetriver.ps1</name><parent/><script># Define parameters&#13;
+param (&#13;
+    [string]$AgentFolder,&#13;
+    [string]$LogDirectory = $AgentFolder + "\logs",&#13;
+    [string]$SysId&#13;
+)&#13;
+&#13;
+# Validate input&#13;
+if (-not $SysId) {&#13;
+    Write-Error "Please provide a valid ecc_queue output sys_id."&#13;
+    exit&#13;
+}&#13;
+&#13;
+Write-Host "Scanning Directory" + $LogDirectory&#13;
+# Get all log files (you can filter by *.log or specific names like agent.log)&#13;
+$logFiles = Get-ChildItem -Path $LogDirectory -File -Filter "agent*" -Recurse&#13;
+&#13;
+&#13;
+# Output file to store filtered results&#13;
+$RandomNumber = Get-Random&#13;
+$outputFile = "$LogDirectory\FilteredLogs_$($SysId)_" + $RandomNumber + ".txt"&#13;
+if (Test-Path $outputFile) { Remove-Item $outputFile }&#13;
+&#13;
+# Scan each log file&#13;
+foreach ($file in $logFiles) {&#13;
+    Write-Host "Scanning $($file.FullName)..."&#13;
+    Select-String -Path $file.FullName -Pattern $SysId | ForEach-Object {&#13;
+        $_.Line | Out-File -FilePath $outputFile -Append&#13;
+    }&#13;
+}&#13;
+&#13;
+# Final message&#13;
+if (Test-Path $outputFile) {&#13;
+    Write-Host "Filtered logs saved to: $outputFile"&#13;
+    Get-Content -Path $outputFile&#13;
+} else {&#13;
+    Write-Host "No matching entries found for sys_id: $SysId"&#13;
+}</script><script_attachment/><source/><sys_class_name>ecc_agent_script_file</sys_class_name><sys_created_by>vinay.vongour@snc</sys_created_by><sys_created_on>2025-08-07 13:35:47</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>d327715093932e50ae59f0a08bba109d</sys_id><sys_mod_count>1</sys_mod_count><sys_name>MIDServerLogRetriver.ps1</sys_name><sys_overrides/><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>ecc_agent_script_file_d327715093932e50ae59f0a08bba109d</sys_update_name><sys_updated_by>vinayv</sys_updated_by><sys_updated_on>2025-08-07 20:42:56</sys_updated_on><use_attachment>false</use_attachment><version/></ecc_agent_script_file></record_update>]]></payload>
+<payload_hash>1972211054</payload_hash>
+<remote_update_set display_value="Mid Server Log Analyzer">3311386893976e50ae59f0a08bba10aa</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vinay.vongour@snc</sys_created_by>
+<sys_created_on>2025-08-08 03:05:37</sys_created_on>
+<sys_id>3711386893976e50ae59f0a08bba10aa</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1988645c77a0000001</sys_recorded_at>
+<sys_updated_by>vinay.vongour@snc</sys_updated_by>
+<sys_updated_on>2025-08-08 03:05:37</sys_updated_on>
+<table/>
+<target_name>MIDServerLogRetriver.ps1</target_name>
+<type>MID Server Script File</type>
+<update_domain>global</update_domain>
+<update_guid>c2891314551f2a50f7d8e86af00ad77d</update_guid>
+<update_guid_history>c2891314551f2a50f7d8e86af00ad77d:1972211054,b8c771504e932e501d6b2a4f9d5de359:-1108411984</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_include_493aba0e4787aa1000384ee4316d43f1</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;global.ECCQueueValidator&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;ECCQueueValidator&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var ECCQueueValidator = Class.create();
+ECCQueueValidator.prototype = {
+  initialize: function() {},
+
+  validateECCID: function(eccID) {
+    var gr = new GlideRecord('ecc_queue');
+    if (gr.get(eccID)) {
+		var ecc = new GlideRecord('ecc_queue');
+		ecc.initialize();
+		ecc.name = 'MIDServerLogAnalyzer'; // Custom probe name
+		ecc.topic = 'Command';     // Must match MID Server script topic
+        ecc.queue = 'output';
+		ecc.agent = gr.agent;
+	    ecc.payload = '&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;parameters&gt;&lt;parameter name="script" value="MIDServerLogRetriver.ps1"/&gt;&lt;parameter name="AgentFolder" value="C:\Vinlabs_MID_Server\ServiceNow MID Server Vinlabs_MID_Server\agent"/&gt;&lt;parameter name="SysId" value="eccID"/&gt;&lt;parameter name="skip_sensor" value="true"/&gt;&lt;/parameters&gt;';
+        ecc.insert();
+        return 'ECC Queue record inserted for MID Server: ' + midServerName;
+
+    } else {
+      return JSON.stringify({
+        status: 'error',
+        message: 'Invalid ECC Queue ID. Record not found.'
+      });
+    }
+  },
+
+  type: 'ECCQueueValidator'
+};
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vinay.vongour@snc&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-07-31 18:40:23&lt;/sys_created_on&gt;&lt;sys_id&gt;493aba0e4787aa1000384ee4316d43f1&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;ECCQueueValidator&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_493aba0e4787aa1000384ee4316d43f1&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vinay.vongour@snc&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-08-07 20:52:56&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;493aba0e4787aa1000384ee4316d43f1&lt;/id&gt;&lt;sys_created_by&gt;vinay.vongour@snc&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-07-31 18:40:23&lt;/sys_created_on&gt;&lt;sys_id&gt;225aba0e4787aa1000384ee4316d436c&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;vinay.vongour@snc&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-07-31 18:40:23&lt;/sys_updated_on&gt;&lt;table&gt;sys_script_include&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-329887024</payload_hash>
+<remote_update_set display_value="Mid Server Log Analyzer">3311386893976e50ae59f0a08bba10aa</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vinay.vongour@snc</sys_created_by>
+<sys_created_on>2025-08-08 03:05:37</sys_created_on>
+<sys_id>3f11386893976e50ae59f0a08bba10aa</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>198864eefb50000001</sys_recorded_at>
+<sys_updated_by>vinay.vongour@snc</sys_updated_by>
+<sys_updated_on>2025-08-08 03:05:37</sys_updated_on>
+<table/>
+<target_name>ECCQueueValidator</target_name>
+<type>Script Include</type>
+<update_domain>global</update_domain>
+<update_guid>e0db5bd0c85f2e50176b697875cdcda9</update_guid>
+<update_guid_history>e0db5bd0c85f2e50176b697875cdcda9:-329887024,77aa9f10b25f2e5017d9879cf0084e0f:22049891,eb3c751866932e50c9fdc7ead3ce868d:177434116,435afe0ea787aa1037d98c5258dced0b:130608109</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_ui_action_b0f7e20e4707aa1000384ee4316d4356</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_ui_action"&gt;&lt;sys_ui_action action="INSERT_OR_UPDATE"&gt;&lt;action_name&gt;Form button&lt;/action_name&gt;&lt;active&gt;true&lt;/active&gt;&lt;client&gt;true&lt;/client&gt;&lt;client_script_v2&gt;&lt;![CDATA[function onClick(g_form) {
+
+}]]&gt;&lt;/client_script_v2&gt;&lt;comments/&gt;&lt;condition/&gt;&lt;form_action&gt;true&lt;/form_action&gt;&lt;form_button&gt;true&lt;/form_button&gt;&lt;form_button_v2&gt;false&lt;/form_button_v2&gt;&lt;form_context_menu&gt;false&lt;/form_context_menu&gt;&lt;form_link&gt;false&lt;/form_link&gt;&lt;form_menu_button_v2&gt;false&lt;/form_menu_button_v2&gt;&lt;form_style/&gt;&lt;format_for_configurable_workspace&gt;false&lt;/format_for_configurable_workspace&gt;&lt;hint/&gt;&lt;isolate_script&gt;false&lt;/isolate_script&gt;&lt;list_action&gt;false&lt;/list_action&gt;&lt;list_banner_button&gt;false&lt;/list_banner_button&gt;&lt;list_button&gt;false&lt;/list_button&gt;&lt;list_choice&gt;false&lt;/list_choice&gt;&lt;list_context_menu&gt;false&lt;/list_context_menu&gt;&lt;list_link&gt;false&lt;/list_link&gt;&lt;list_save_with_form_button&gt;false&lt;/list_save_with_form_button&gt;&lt;list_style/&gt;&lt;messages/&gt;&lt;name&gt;Get MID Logs&lt;/name&gt;&lt;onclick&gt;getMidLogs()&lt;/onclick&gt;&lt;order&gt;100&lt;/order&gt;&lt;script&gt;&lt;![CDATA[function getMidLogs() {
+  var gdw = new GlideDialogWindow("get_mid_logs");
+  gdw.setTitle(getMessage("Get MID Server Logs"));
+  gdw.setSize(350,300);
+  gdw.render();
+}]]&gt;&lt;/script&gt;&lt;show_insert&gt;true&lt;/show_insert&gt;&lt;show_multiple_update&gt;false&lt;/show_multiple_update&gt;&lt;show_query&gt;false&lt;/show_query&gt;&lt;show_update&gt;true&lt;/show_update&gt;&lt;sys_class_name&gt;sys_ui_action&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vinay.vongour@snc&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-07-31 17:24:36&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;b0f7e20e4707aa1000384ee4316d4356&lt;/sys_id&gt;&lt;sys_mod_count&gt;4&lt;/sys_mod_count&gt;&lt;sys_name&gt;Get MID Logs&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ui_action_b0f7e20e4707aa1000384ee4316d4356&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vinay.vongour@snc&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-07-31 18:15:24&lt;/sys_updated_on&gt;&lt;table&gt;ecc_agent&lt;/table&gt;&lt;ui11_compatible&gt;true&lt;/ui11_compatible&gt;&lt;ui16_compatible&gt;true&lt;/ui16_compatible&gt;&lt;/sys_ui_action&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;b0f7e20e4707aa1000384ee4316d4356&lt;/id&gt;&lt;sys_created_by&gt;vinay.vongour@snc&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-07-31 17:24:35&lt;/sys_created_on&gt;&lt;sys_id&gt;1c096e0e4707aa1000384ee4316d433c&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;vinay.vongour@snc&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-07-31 17:25:11&lt;/sys_updated_on&gt;&lt;table&gt;sys_ui_action&lt;/table&gt;&lt;use_es_latest&gt;false&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+<payload_hash>1172911821</payload_hash>
+<remote_update_set display_value="Mid Server Log Analyzer">3311386893976e50ae59f0a08bba10aa</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vinay.vongour@snc</sys_created_by>
+<sys_created_on>2025-08-08 03:05:37</sys_created_on>
+<sys_id>ff11386893976e50ae59f0a08bba10aa</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>19861b22f180000001</sys_recorded_at>
+<sys_updated_by>vinay.vongour@snc</sys_updated_by>
+<sys_updated_on>2025-08-08 03:05:37</sys_updated_on>
+<table>ecc_agent</table>
+<target_name>Get MID Logs</target_name>
+<type>UI Action</type>
+<update_domain>global</update_domain>
+<update_guid>24a4b6c2a387aa104c623f56d6e4f23c</update_guid>
+<update_guid_history>24a4b6c2a387aa104c623f56d6e4f23c:1172911821,d58ce682bf47aa102ee163f2fe208437:1970240349,da79668e3607aa108a20ec564b4266aa:-833229864,c129ae4ee007aa1095737c6bd29c22d6:512989978,50096e4eaa07aa104134ef741c991dfd:-199759897</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+</unload>
